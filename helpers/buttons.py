@@ -240,18 +240,31 @@ class ButtonUtils:
                 ["🔑 Token"],
             ]
         else:
+            # Custom emoji icon di tombol reply keyboard (sepgram KeyboardButton)
             common_buttons = [
-                ["❓ Status Akun"],
-                ["🔑 Token"],
                 [
-                    ("🔄 Reset Emoji"),
-                    ("🔄 Reset Prefix"),
+                    {
+                        "text": "❓ Status Akun",
+                        "style": ButtonStyle.PRIMARY,
+                        "icon_custom_emoji_id": 5447644880824181073,  # ⚠️
+                    }
                 ],
                 [
-                    ("🔄 Restart Userbot"),
-                    ("🔄 Reset Text"),
+                    {
+                        "text": "🔑 Token",
+                        "style": ButtonStyle.SUCCESS,
+                        "icon_custom_emoji_id": 5271604874419647061,  # 🔗
+                    }
                 ],
-                ["💬 Hubungi Admins"],
+                [
+                    {"text": "🔄 Reset Emoji", "icon_custom_emoji_id": 5341715473882955310},
+                    {"text": "🔄 Reset Prefix", "icon_custom_emoji_id": 5341715473882955310},
+                ],
+                [
+                    {"text": "🔄 Restart Userbot", "icon_custom_emoji_id": 5341715473882955310},
+                    {"text": "🔄 Reset Text", "icon_custom_emoji_id": 5341715473882955310},
+                ],
+                [{"text": "💬 Hubungi Admins", "icon_custom_emoji_id": 5443038326535759644}],
             ]
         return kb(common_buttons, resize_keyboard=True, one_time_keyboard=True)
 
