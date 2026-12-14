@@ -257,14 +257,14 @@ class ButtonUtils:
                     }
                 ],
                 [
-                    {"text": "🔄 Reset Emoji", "icon_custom_emoji_id": 5341715473882955310},
-                    {"text": "🔄 Reset Prefix", "icon_custom_emoji_id": 5341715473882955310},
+                    {"text": "🔄 Reset Emoji", "style": ButtonStyle.PRIMARY, "icon_custom_emoji_id": 5341715473882955310},
+                    {"text": "🔄 Reset Prefix", "style": ButtonStyle.PRIMARY, "icon_custom_emoji_id": 5341715473882955310},
                 ],
                 [
-                    {"text": "🔄 Restart Userbot", "icon_custom_emoji_id": 5341715473882955310},
-                    {"text": "🔄 Reset Text", "icon_custom_emoji_id": 5341715473882955310},
+                    {"text": "🔄 Restart Userbot", "style": ButtonStyle.PRIMARY, "icon_custom_emoji_id": 5341715473882955310},
+                    {"text": "🔄 Reset Text", "style": ButtonStyle.PRIMARY, "icon_custom_emoji_id": 5341715473882955310},
                 ],
-                [{"text": "💬 Hubungi Admins", "icon_custom_emoji_id": 5443038326535759644}],
+                [{"text": "💬 Hubungi Admins", "style": ButtonStyle.DANGER, "icon_custom_emoji_id": 5443038326535759644}],
             ]
         return kb(common_buttons, resize_keyboard=True, one_time_keyboard=True)
 
