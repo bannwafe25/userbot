@@ -492,6 +492,21 @@ async def cat_cmd(_, message):
         return await message.reply(f"**ERROR**: {str(er)}")
 
 
+async def anime_cmd(_, message):
+    try:
+        uniq = f"{str(uuid4())}"
+        inline = await ButtonUtils.send_inline_bot_result(
+            message,
+            message.chat.id,
+            bot.me.username,
+            f"inline_anime {uniq.split('-')[0]}",
+        )
+        if inline:
+            return await message.delete()
+    except Exception as er:
+        return await message.reply(f"**ERROR**: {str(er)}")
+
+
 async def bola_cmd(_, message):
     try:
         uniq = f"{str(uuid4())}"
@@ -985,39 +1000,56 @@ async def inline_donghua(results, inline):
         logger.error(f"Inline donghua: {traceback.format_exc()}")
 
 
-async def inline_anime(results, inline):
-    uniq = str(inline.query.split()[1])
-    data = state.get(uniq, "anime")
-    data = data["anime"]
+async def inline_anime(results, inline_query):
+    uniq = str(inline_query.query.split()[1])
     try:
+        r = requests.get(
+            "https://yande.re/post.json",
+            params={"tags": "order:random", "limit": 1},
+            headers={"User-Agent": "Mozilla/5.0 (ubot anime module)"},
+            timeout=20,
+        )
+        if r.status_code != 200 or not r.json():
+            return results
+        post = r.json()[0]
+        file_url = post.get("file_url", "")
+        if not file_url:
+            return results
+        tags = ", ".join((post.get("tags") or "").split()[:10])
+        caption = (
+            "<blockquote><b>🌸 Anime Image</b></blockquote>\n"
+            f"<blockquote expandable><b>Tags:</b> <code>{tags}</code>\n"
+            f"<b>ID:</b> <code>{post.get('id', '-')}</code>\n"
+            f"<b>Score:</b> <code>{post.get('score', '-')}</code></blockquote>"
+        )
         buttons = ikb(
             [
-                [("➡️ Next", f"restanime_1_{uniq}")],
-                [("❌ Close", f"close inline_anime {uniq}", ButtonStyle.DANGER)],
+                [("🔄 Refresh", f"refresh_anime_{uniq}", ButtonStyle.SUCCESS)],
+                [("❌ Tutup", f"close inline_anime {uniq}", ButtonStyle.DANGER)],
             ]
         )
-        title = data[0].get("title", "-")
-        thumb = data[0].get("thumbnail", "-")
-        episode = data[0].get("episode", "-")
-        release = data[0].get("release", "-")
-        link = data[0].get("link", "-")
-        caption = f"""
-**Title:** `{title}`
-**Episode:** {episode}
-**Release:** {release}
-**Link:** <a href='{link}'>Here</a>
-"""
-        results.append(
-            InlineQueryResultPhoto(
-                photo_url=thumb,
-                caption=caption,
-                title="Inline Anime",
-                reply_markup=buttons,
+        if file_url.endswith((".gif", ".mp4", ".webm")):
+            results.append(
+                InlineQueryResultAnimation(
+                    animation_url=file_url,
+                    title="Anime Inline!",
+                    reply_markup=buttons,
+                    caption=caption,
+                )
             )
-        )
+        else:
+            results.append(
+                InlineQueryResultPhoto(
+                    photo_url=file_url,
+                    title="Anime Inline!",
+                    reply_markup=buttons,
+                    caption=caption,
+                )
+            )
         return results
     except Exception:
         logger.error(f"Inline anime: {traceback.format_exc()}")
+        return results
 
 
 async def inline_news(results, inline):
