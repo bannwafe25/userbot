@@ -1004,6 +1004,10 @@ async def refresh_anime(_, callback_query):
             await callback_query.edit_message_text("Failed to refresh anime picture 🥀")
             return
         path, caption = data
+        # Edit inline message tak bisa upload file baru — wajib file_id
+        bot = callback_query._client
+        stash = await bot.send_photo(LOG_SELLER, path)
+        os.remove(path)
         buttons = ikb(
             [
                 [("Refresh anime", f"refresh_anime_{uuid4().hex[:8]}")],
@@ -1011,11 +1015,11 @@ async def refresh_anime(_, callback_query):
             ]
         )
         await callback_query.edit_message_media(
-            media=InputMediaPhoto(media=path, caption=caption),
+            media=InputMediaPhoto(media=stash.photo.file_id, caption=caption),
             reply_markup=buttons,
         )
-        os.remove(path)
     except Exception as error:
+        logger.error(f"refresh_anime: {traceback.format_exc()}")
         await callback_query.answer(f"❌ Error: {error}", True)
 
 

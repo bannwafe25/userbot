@@ -556,6 +556,33 @@ async def _yandere_input_photo(bot, tag=""):
     return (input_photo, caption)
 
 
+_anime_cache = []          # list (InputPhoto, caption)
+_anime_prefill_task = None
+
+
+async def _anime_prefiller():
+    import asyncio as _asyncio
+
+    while True:
+        try:
+            if len(_anime_cache) < 5:
+                data = await _yandere_input_photo(bot)
+                if data:
+                    _anime_cache.append(data)
+                    continue
+        except Exception as er:
+            logger.warning(f"anime prefill: {er}")
+        await _asyncio.sleep(8)
+
+
+async def _ensure_prefill():
+    import asyncio as _asyncio
+
+    global _anime_prefill_task
+    if _anime_prefill_task is None or _anime_prefill_task.done():
+        _anime_prefill_task = _asyncio.ensure_future(_anime_prefiller())
+
+
 async def inline_anime(bot, inline_query):
     """Jawab inline query anime via raw upload (URL yande.re tak bisa di-fetch Telegram)."""
     from pyrogram.raw.functions.messages import SetInlineBotResults
@@ -564,13 +591,18 @@ async def inline_anime(bot, inline_query):
         InputBotInlineResultPhoto,
     )
 
+    logger.info(f"inline_anime: query={inline_query.query!r} cache={len(_anime_cache)}")
     try:
         parts = inline_query.query.split()
         uniq = str(parts[1]) if len(parts) > 1 else uuid4().hex[:8]
-        data = await _yandere_input_photo(bot)
-        if not data:
-            return
-        input_photo, caption = data
+        await _ensure_prefill()
+        if _anime_cache:
+            input_photo, caption = _anime_cache.pop(0)
+        else:
+            data = await _yandere_input_photo(bot)
+            if not data:
+                return
+            input_photo, caption = data
         buttons = ikb(
             [
                 [("Refresh anime", f"refresh_anime_{uniq}")],
