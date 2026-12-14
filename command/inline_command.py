@@ -572,7 +572,8 @@ async def inline_anime(bot, inline_query):
     )
 
     try:
-        uniq = str(inline_query.query.split()[1])
+        parts = inline_query.query.split()
+        uniq = str(parts[1]) if len(parts) > 1 else uuid4().hex[:8]
         data = await _yandere_input_photo(bot)
         if not data:
             return
