@@ -29,7 +29,7 @@ from pyrogram.types import (Chat, InlineKeyboardButton, InlineKeyboardMarkup,
                             User)
 
 from clients import bot, navy, session
-from config import (API_MAELYN, BOT_NAME, HELPABLE, SUDO_OWNERS, URL_LOGO,
+from config import (API_MAELYN, LOG_SELLER, BOT_NAME, HELPABLE, SUDO_OWNERS, URL_LOGO,
                     USENAME_OWNER)
 from database import dB, state
 from helpers import (ButtonUtils, Emoji, Tools, get_time, paginate_modules,
@@ -490,6 +490,121 @@ async def cat_cmd(_, message):
             return await message.delete()
     except Exception as er:
         return await message.reply(f"**ERROR**: {str(er)}")
+
+
+async def anime_cmd(_, message):
+    try:
+        uniq = f"{str(uuid4())}"
+        inline = await ButtonUtils.send_inline_bot_result(
+            message,
+            message.chat.id,
+            bot.me.username,
+            f"inline_anime {uniq.split('-')[0]}",
+        )
+        if inline:
+            return await message.delete()
+    except Exception as er:
+        return await message.reply(f"**ERROR**: {str(er)}")
+
+
+async def _yandere_fetch(tag=""):
+    import os
+    import tempfile
+
+    r = requests.get(
+        "https://yande.re/post.json",
+        params={"tags": f"{tag} order:random" if tag else "order:random", "limit": 1},
+        headers={"User-Agent": "Mozilla/5.0 (ubot anime module)"},
+        timeout=20,
+    )
+    if r.status_code != 200 or not r.json():
+        return None
+    post = r.json()[0]
+    file_url = post.get("file_url", "")
+    if not file_url:
+        return None
+    img = requests.get(file_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+    if img.status_code != 200:
+        return None
+    ext = ".jpg" if file_url.endswith((".jpg", ".jpeg")) else (
+        ".gif" if file_url.endswith(".gif") else ".png"
+    )
+    path = os.path.join(tempfile.gettempdir(), f"anime_{uuid4()}{ext}")
+    with open(path, "wb") as f:
+        f.write(img.content)
+    tags = ", ".join((post.get("tags") or "").split()[:10])
+    caption = (
+        "<blockquote><b>🌸 Anime Image</b></blockquote>\n"
+        f"<blockquote expandable><b>Tags:</b> <code>{tags}</code>\n"
+        f"<b>ID:</b> <code>{post.get('id', '-')}</code>\n"
+        f"<b>Score:</b> <code>{post.get('score', '-')}</code></blockquote>"
+    )
+    return path, caption
+
+
+async def _yandere_input_photo(bot, tag=""):
+    """Upload gambar yande.re ke LOG_SELLER via bot, return (InputPhoto, caption)."""
+    from pyrogram.raw.types import InputPhoto
+
+    data = await _yandere_fetch(tag)
+    if not data:
+        return None
+    path, caption = data
+    stash = await bot.send_photo(LOG_SELLER, path)
+    os.remove(path)
+    photo = stash.raw.media.photo
+    return (
+        InputPhoto(
+            id=photo.id,
+            access_hash=photo.access_hash,
+            file_reference=photo.file_reference,
+        ),
+        caption,
+    )
+
+
+async def inline_anime(bot, inline_query):
+    """Jawab inline query anime via raw upload (URL yande.re tak bisa di-fetch Telegram)."""
+    from pyrogram.raw.functions.messages import SetInlineBotResults
+    from pyrogram.raw.types import (
+        InputBotInlineMessageMediaAuto,
+        InputBotInlineResultPhoto,
+    )
+
+    try:
+        uniq = str(inline_query.query.split()[1])
+        data = await _yandere_input_photo(bot)
+        if not data:
+            return
+        input_photo, caption = data
+        buttons = ikb(
+            [
+                [("Refresh anime", f"refresh_anime_{uniq}")],
+                [("Close", f"close inline_anime {uniq}", ButtonStyle.DANGER)],
+            ]
+        )
+        markup = await buttons.write(bot)
+        message_text, entities = await bot.parser.parse(caption)
+        await bot.invoke(
+            SetInlineBotResults(
+                query_id=inline_query.id,
+                results=[
+                    InputBotInlineResultPhoto(
+                        id=str(uuid4()),
+                        type="photo",
+                        photo=input_photo,
+                        send_message=InputBotInlineMessageMediaAuto(
+                            message=message_text,
+                            entities=entities,
+                            reply_markup=markup,
+                        ),
+                    )
+                ],
+                cache_time=0,
+            )
+        )
+    except Exception:
+        logger.error(f"Inline anime: {traceback.format_exc()}")
 
 
 async def bola_cmd(_, message):
