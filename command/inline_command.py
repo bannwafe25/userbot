@@ -29,7 +29,7 @@ from pyrogram.types import (Chat, InlineKeyboardButton, InlineKeyboardMarkup,
                             User)
 
 from clients import bot, navy, session
-from config import (API_MAELYN, BOT_NAME, HELPABLE, SUDO_OWNERS, URL_LOGO,
+from config import (API_MAELYN, LOG_SELLER, BOT_NAME, HELPABLE, SUDO_OWNERS, URL_LOGO,
                     USENAME_OWNER)
 from database import dB, state
 from helpers import (ButtonUtils, Emoji, Tools, get_time, paginate_modules,
@@ -1087,10 +1087,7 @@ async def _yandere_caption():
 async def inline_anime(bot, inline_query):
     """Jawab inline query anime via raw upload (URL yande.re gak bisa di-fetch Telegram)."""
     from pyrogram.raw.functions.messages import SetInlineBotResults
-    from pyrogram.raw.types import (
-        InputBotInlineMessageMarkup,
-        InputBotInlineResultPhoto,
-    )
+    from pyrogram.raw.types import InputBotInlineMessageMediaAuto, InputBotInlineResultPhoto
 
     try:
         data = await _yandere_input_photo(bot)
@@ -1104,14 +1101,20 @@ async def inline_anime(bot, inline_query):
             ]
         )
         markup = await buttons.write(bot)
+        message_text, entities = (await bot.parser.parse(caption))
         await bot.invoke(
             SetInlineBotResults(
                 query_id=inline_query.id,
                 results=[
                     InputBotInlineResultPhoto(
                         id=str(uuid4()),
+                        type="photo",
                         photo=input_photo,
-                        send_message=InputBotInlineMessageMarkup(reply_markup=markup),
+                        send_message=InputBotInlineMessageMediaAuto(
+                            message=message_text,
+                            entities=entities,
+                            reply_markup=markup,
+                        ),
                     )
                 ],
                 cache_time=0,
