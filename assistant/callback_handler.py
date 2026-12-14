@@ -10,7 +10,7 @@ from command import (acc_page, an1cb, back_home, bola_date, bola_matches,
                      gpt_voice, kurang_tambah, mari_buat_userbot, moddycb,
                      news_, next_font, nxt_spotify, nxt_ytsearch, nxtbmkg,
                      page_acc, pm_warn, prev_font, prevnext_userbot,
-                     refresh_cat, reset_costum_text, reset_emoji,
+                     refresh_anime, refresh_cat, reset_costum_text, reset_emoji,
                      reset_prefix,
                      rest_anime, rest_comic, rest_donghua, restart_userbot,
                      selected_topic, token_cmd, tools_acc, tools_token,
@@ -75,6 +75,8 @@ async def _(client, callback):
             return await prev_font(client, callback)
         elif query.startswith("next_font"):
             return await next_font(client, callback)
+        elif query.startswith("refresh_anime"):
+            return await refresh_anime(client, callback)
         elif query.startswith("refresh_cat"):
             return await refresh_cat(client, callback)
         elif query.startswith("nxtspotify"):
