@@ -1028,46 +1028,30 @@ async def refresh_anime(_, callback_query):
         return await callback_query.answer("ANAK ANJING!!", True)
     if callback_query.from_user.id not in session.get_list():
         return await callback_query.answer("GW BUNTUNGIN TANGAN LO YA MEMEK", True)
-    uniq = str(callback_query.data.split("_")[2])
     await callback_query.answer("Please wait a minute", True)
-    buttons = ikb(
-        [
-            [("🔄 Refresh", f"refresh_anime_{uniq}", ButtonStyle.SUCCESS)],
-            [("❌ Tutup", f"close inline_anime {uniq}", ButtonStyle.DANGER)],
-        ]
-    )
     try:
-        r = requests.get(
-            "https://yande.re/post.json",
-            params={"tags": "order:random", "limit": 1},
-            headers={"User-Agent": "Mozilla/5.0 (ubot anime module)"},
-            timeout=20,
-        )
-        if r.status_code == 200 and r.json():
-            post = r.json()[0]
-            file_url = post.get("file_url", "")
-            tags = ", ".join((post.get("tags") or "").split()[:10])
-            caption = (
-                "<blockquote><b>🌸 Anime Image</b></blockquote>\n"
-                f"<blockquote expandable><b>Tags:</b> <code>{tags}</code>\n"
-                f"<b>ID:</b> <code>{post.get('id', '-')}</code>\n"
-                f"<b>Score:</b> <code>{post.get('score', '-')}</code></blockquote>"
-            )
-            if file_url.endswith((".gif", ".mp4", ".webm")):
-                await callback_query.edit_message_animation(
-                    file_url,
-                    caption=caption,
-                    reply_markup=buttons,
-                )
-            else:
-                await callback_query.edit_message_media(
-                    InputMediaPhoto(media=file_url, caption=caption),
-                    reply_markup=buttons,
-                )
-        else:
+        from command.inline_command import _yandere_caption
+        data = await _yandere_caption()
+        if not data:
             await callback_query.edit_message_text("Failed to refresh anime picture 🥀")
+            return
+        path, caption = data
+        buttons = ikb(
+            [
+                [("🔄 Refresh", f"refresh_anime_{uuid4().hex[:8]}", ButtonStyle.SUCCESS)],
+                [("❌ Tutup", f"close inline_anime none", ButtonStyle.DANGER)],
+            ]
+        )
+        await callback_query.edit_message_media(
+            media=InputMediaPhoto(media=path, caption=caption),
+            reply_markup=buttons,
+        )
+        import os as _os
+        _os.remove(path)
     except Exception as error:
         await callback_query.answer(f"❌ Error: {error}", True)
+
+
 
 
 async def bola_date(_, callback_query):

@@ -99,7 +99,7 @@ async def _(client, inline_query):
                 cache_time=0,
             )
         elif text.split()[0] == "inline_anime":
-            answerss = await inline_anime(answers, inline_query)
+            return await inline_anime(client, inline_query)
             return await client.answer_inline_query(
                 inline_query.id,
                 results=answerss,
