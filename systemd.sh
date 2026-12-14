@@ -17,6 +17,7 @@ fi
 source "$VENV_DIR/bin/activate"
 pip install --upgrade pip
 pip install -r "$REPO_DIR/requirements.txt"
+bash "$REPO_DIR/install_sepgram_helpers.sh"
 
 echo "🔧 Membuat systemd service untuk $SERVICE_NAME..."
 
