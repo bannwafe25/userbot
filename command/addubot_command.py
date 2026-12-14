@@ -35,7 +35,7 @@ async def mari_buat_userbot(client, message):
     user_id = message.from_user.id
     if session.get_count() == MAX_BOT:
         buttons = ikb(
-            [[("💬 Hubungi Admins", "calladmins", ButtonStyle.PRIMARY)], [("🔙 Back", "starthome")]]
+            [[("💬 Hubungi Admins", "calladmins", ButtonStyle.PRIMARY)], [("🔙 Back", "starthome", ButtonStyle.DANGER)]]
         )
         return await message.reply(
             f"""
@@ -52,14 +52,14 @@ async def mari_buat_userbot(client, message):
     if get_exp_user and now >= get_exp_user:
         await message.reply(
             f"**Masa aktif kamu `{get_exp_user.astimezone(timezone('Asia/Jakarta')).strftime('%Y-%m-%d %H:%M')}` sudah melebihi batas waktu yang ditentukan, jadi kamu tidak bisa memasang userbot lagi\n\nSilahkan lakukan pembayaran lagi untuk pemasangan userbot!!**",
-            reply_markup=ikb([[("🔙 Back", "starthome")]]),
+            reply_markup=ikb([[("🔙 Back", "starthome", ButtonStyle.DANGER)]]),
         )
         return await dB.rem_expired_date(user_id)
     if not get_exp_user and user_id not in AKSES_DEPLOY:
         buttons = ikb(
             [
                 [("📃 Saya Setuju", "go_payment", ButtonStyle.SUCCESS)],
-                [("🔙 Back", "starthome"), ("❌ Tutup", "buttonclose", ButtonStyle.DANGER)],
+                [("🔙 Back", "starthome", ButtonStyle.DANGER), ("❌ Tutup", "buttonclose", ButtonStyle.DANGER)],
             ]
         )
         text = f"<blockquote expandable>{await Message.policy_message()}</blockquote>"

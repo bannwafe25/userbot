@@ -45,7 +45,7 @@ Token berperan sebagai kunci akses untuk memindahkan layanan userbot dari satu a
     buttons = ikb(
         [
             [("🔑 Gunakan Token", "use_token", ButtonStyle.SUCCESS), ("🔄 Revoke Token", "revoke_token", ButtonStyle.DANGER)],
-            [("🔙 Back", "starthome")],
+            [("🔙 Back", "starthome", ButtonStyle.DANGER)],
         ]
     )
     return await message.reply(msg, reply_markup=buttons)
@@ -390,7 +390,7 @@ Mohon simpan Token kamu dengan aman.</b></blockquote>"""
             except Exception:
                 logger.error(f"ERROR CLAIM TOKEN: {traceback.format_exc()}")
     elif data == "revoke_token":
-        buttons = ikb([[("🔙 Back", "starthome")], [("❌ Tutup", "buttonclose", ButtonStyle.DANGER)]])
+        buttons = ikb([[("🔙 Back", "starthome", ButtonStyle.DANGER)], [("❌ Tutup", "buttonclose", ButtonStyle.DANGER)]])
         if user_id not in session.get_list():
             return await query.edit_message_text(
                 "<b>Maaf, kamu bukan pengguna userbot ini dan kamu tidak memiliki token.</b>",

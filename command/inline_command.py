@@ -1186,7 +1186,7 @@ async def inline_bola(resultss, inline_query):
             if temp_row:
                 buttons.append(temp_row)
             last_row = [
-                InlineKeyboardButton(text="« Back", callback_data=f"bola_date {uniq}"),
+                InlineKeyboardButton(text="« Back", style=ButtonStyle.DANGER, callback_data=f"bola_date {uniq}"),
                 InlineKeyboardButton(
                     text="Close", callback_data=f"close inline_bola {uniq}"
                 , style=ButtonStyle.DANGER),

@@ -147,7 +147,7 @@ async def callback_cancel(_, callback_query):
                         ("👥 Listeners", f"vctools listner {uniq} {chat_id}"),
                     ],
                     [("✏️ Set Title", f"vctools vctitle {uniq} {chat_id}")],
-                    [("⬅️ Back", f"vctools back {uniq} {chat_id}")],
+                    [("⬅️ Back", f"vctools back {uniq} {chat_id}", ButtonStyle.DANGER)],
                 ]
             )
             return await callback_query.edit_message_text(
@@ -286,7 +286,7 @@ Title: <code>{call_title}</code>
                         ("👥 Listeners", f"vctools listner {uniq} {chat_id}"),
                     ],
                     [("✏️ Set Title", f"vctools vctitle {uniq} {chat_id}")],
-                    [("⬅️ Back", f"vctools back {uniq} {chat_id}")],
+                    [("⬅️ Back", f"vctools back {uniq} {chat_id}", ButtonStyle.DANGER)],
                 ]
             )
             return await callback_query.message.edit_text(
@@ -317,7 +317,7 @@ async def cb_markdown(_, callback_query):
                         ("Fillings", "markdown_fillings", "callback_data"),
                     ],
                     [
-                        ("🔙 Back", f"help_back({prev_page_num})"),
+                        ("🔙 Back", f"help_back({prev_page_num})", ButtonStyle.DANGER),
                     ],
                 ]
             )
@@ -343,7 +343,7 @@ async def cb_markdown(_, callback_query):
                         ("Fillings", "markdown_fillings", "callback_data"),
                     ],
                     [
-                        ("🔙 Back", f"help_back({prev_page_num})"),
+                        ("🔙 Back", f"help_back({prev_page_num})", ButtonStyle.DANGER),
                     ],
                 ]
             )
@@ -436,7 +436,7 @@ async def cb_help(_, callback_query):
                             ("Fillings", "markdown_fillings", "callback_data"),
                         ],
                         [
-                            ("🔙 Back", f"help_back({prev_page_num})"),
+                            ("🔙 Back", f"help_back({prev_page_num})", ButtonStyle.DANGER),
                         ],
                     ]
                 )
@@ -457,7 +457,7 @@ async def cb_help(_, callback_query):
                 button = ikb(
                     [
                         [
-                            ("🔙 Back", f"help_back({prev_page_num})", "callback_data"),
+                            ("🔙 Back", f"help_back({prev_page_num})", "callback_data", ButtonStyle.DANGER),
                         ]
                     ]
                 )
@@ -743,7 +743,7 @@ async def contact_admins(_, message):
         "<b>English:</b> Please write the message you want to convey with the hashtag #ask and please wait for the admin to reply.\n\n"
         "<b>Indonesia:</b> Silahkan tulis pesan yang ingin anda sampaikan dengan hastag #ask dan mohon tunggu sampai admin membalas."
     )
-    reply_markup = ikb([[("🔙 Back", "starthome")]])
+    reply_markup = ikb([[("🔙 Back", "starthome", ButtonStyle.DANGER)]])
     return await message.reply(reply_text, reply_markup=reply_markup)
 
 

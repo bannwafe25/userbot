@@ -35,6 +35,7 @@ def paginate_modules(page_n, module_dict, prefix, is_bot=False):
                 callback_data="{}_module({},{})".format(
                     prefix, x["module"].__MODULES__.lower(), page_n
                 ),
+                style=ButtonStyle.PRIMARY,
             )
             for x in module_dict.values()
             if hasattr(x["module"], "__MODULES__")
@@ -57,11 +58,13 @@ def paginate_modules(page_n, module_dict, prefix, is_bot=False):
                             prefix,
                             modulo_page - 1 if modulo_page > 0 else max_num_pages - 1,
                         ),
+                        style=ButtonStyle.SUCCESS,
                     ),
                     EqInlineKeyboardButton("❌", callback_data="buttonclose", style=ButtonStyle.DANGER),
                     EqInlineKeyboardButton(
                         "➡️",
                         callback_data="{}_next({})".format(prefix, modulo_page + 1),
+                        style=ButtonStyle.SUCCESS,
                     ),
                 )
             ]
@@ -69,7 +72,7 @@ def paginate_modules(page_n, module_dict, prefix, is_bot=False):
             pairs.append(
                 [
                     EqInlineKeyboardButton(
-                        "🔙 Back",
+                        "🔙 Back", style=ButtonStyle.DANGER,
                         callback_data="{}_help_back({})",
                     ),
                 ]
@@ -86,11 +89,13 @@ def paginate_modules(page_n, module_dict, prefix, is_bot=False):
                             prefix,
                             modulo_page - 1 if modulo_page > 0 else max_num_pages - 1,
                         ),
+                        style=ButtonStyle.SUCCESS,
                     ),
                     EqInlineKeyboardButton("❌", callback_data="close help", style=ButtonStyle.DANGER),
                     EqInlineKeyboardButton(
                         "➡️",
                         callback_data="{}_next({})".format(prefix, modulo_page + 1),
+                        style=ButtonStyle.SUCCESS,
                     ),
                 )
             ]
@@ -98,7 +103,7 @@ def paginate_modules(page_n, module_dict, prefix, is_bot=False):
             pairs.append(
                 [
                     EqInlineKeyboardButton(
-                        "🔙 Back",
+                        "🔙 Back", style=ButtonStyle.DANGER,
                         callback_data="{}_help_back({})",
                     ),
                 ]
@@ -313,14 +318,14 @@ class ButtonUtils:
         if start_index > 0:
             nav_buttons.append(
                 InlineKeyboardButton(
-                    "◀️ Prev page", callback_data=f"acc_page {start_index - 10}"
+                    "◀️ Prev page", callback_data=f"acc_page {start_index - 10}", style=ButtonStyle.SUCCESS
                 )
             )
 
         if end_index < total_users:
             nav_buttons.append(
                 InlineKeyboardButton(
-                    "Next page ▶️", callback_data=f"acc_page {end_index}"
+                    "Next page ▶️", callback_data=f"acc_page {end_index}", style=ButtonStyle.SUCCESS
                 )
             )
 
