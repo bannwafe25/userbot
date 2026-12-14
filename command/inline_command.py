@@ -513,7 +513,7 @@ async def _yandere_fetch(tag=""):
 
     r = requests.get(
         "https://yande.re/post.json",
-        params={"tags": f"{tag} order:random" if tag else "order:random", "limit": 1},
+        params={"tags": f"{tag} order:random width:<=2000 height:<=2000" if tag else "order:random width:<=2000 height:<=2000", "limit": 1},
         headers={"User-Agent": "Mozilla/5.0 (ubot anime module)"},
         timeout=20,
     )
