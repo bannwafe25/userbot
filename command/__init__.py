@@ -28,7 +28,7 @@ from .callback_command import (acc_page, an1cb, bola_date, bola_matches,
                                get_font, gpt_voice, moddycb, news_, next_font,
                                nxt_spotify, nxt_ytsearch, nxtbmkg, page_acc,
                                pm_warn, prev_font, prevnext_userbot,
-                               refresh_anime, refresh_cat, rest_anime, rest_comic,
+                               refresh_cat, rest_anime, rest_comic,
                                rest_donghua, selected_topic, tools_acc,
                                tools_userbot, viewchord, viewgempa)
 from .carbon_command import carbon_cmd
@@ -68,7 +68,7 @@ from .gruplog_command import (ADD_ME, DELETED_MESSAGES, EDITED, LOGS_GROUP,
                               ON_RAW_UPDATE, REP_BLOCK, REPLY, logs_cmd)
 from .help_command import general_plugins
 from .inline_command import (alive_inline, apkan1_cmd, apkmoddy_cmd, ask_cmd,
-                             anime_cmd, bola_cmd, button_inline, cardinfo_cmd, cat_cmd,
+                             bola_cmd, button_inline, cardinfo_cmd, cat_cmd,
                              catur_cmd, comic_cmd, detcnn_cmd, donghua_cmd,
                              font_cmd, game_cmd, get_inline_help,
                              get_inline_note, help_cmd, infoinline_cmd,
@@ -258,7 +258,6 @@ __all__ = [
     "pm_warn",
     "prev_font",
     "prevnext_userbot",
-    "refresh_anime",
     "refresh_cat",
     "rest_anime",
     "rest_comic",
@@ -377,7 +376,6 @@ __all__ = [
     "bola_cmd",
     "button_inline",
     "cardinfo_cmd",
-    "anime_cmd",
     "cat_cmd",
     "catur_cmd",
     "comic_cmd",

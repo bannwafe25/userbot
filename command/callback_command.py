@@ -1023,35 +1023,6 @@ async def refresh_cat(_, callback_query):
     else:
         await callback_query.edit_message_text("Failed to refresh cat picture 🙀")
 
-async def refresh_anime(_, callback_query):
-    if not callback_query.from_user:
-        return await callback_query.answer("ANAK ANJING!!", True)
-    if callback_query.from_user.id not in session.get_list():
-        return await callback_query.answer("GW BUNTUNGIN TANGAN LO YA MEMEK", True)
-    await callback_query.answer("Please wait a minute", True)
-    try:
-        from command.inline_command import _yandere_caption
-        data = await _yandere_caption()
-        if not data:
-            await callback_query.edit_message_text("Failed to refresh anime picture 🥀")
-            return
-        path, caption = data
-        buttons = ikb(
-            [
-                [("🔄 Refresh", f"refresh_anime_{uuid4().hex[:8]}", ButtonStyle.SUCCESS)],
-                [("❌ Tutup", f"close inline_anime none", ButtonStyle.DANGER)],
-            ]
-        )
-        await callback_query.edit_message_media(
-            media=InputMediaPhoto(media=path, caption=caption),
-            reply_markup=buttons,
-        )
-        import os as _os
-        _os.remove(path)
-    except Exception as error:
-        await callback_query.answer(f"❌ Error: {error}", True)
-
-
 
 
 async def bola_date(_, callback_query):
