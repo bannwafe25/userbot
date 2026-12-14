@@ -67,13 +67,13 @@ from .graph_command import tg_cmd
 from .gruplog_command import (ADD_ME, DELETED_MESSAGES, EDITED, LOGS_GROUP,
                               ON_RAW_UPDATE, REP_BLOCK, REPLY, logs_cmd)
 from .help_command import general_plugins
-from .inline_command import (alive_inline, anime_cmd, apkan1_cmd, apkmoddy_cmd,
+from .inline_command import (alive_inline, apkan1_cmd, apkmoddy_cmd,
                              ask_cmd,
                              bola_cmd, button_inline, cardinfo_cmd, cat_cmd,
                              catur_cmd, comic_cmd, detcnn_cmd, donghua_cmd,
                              font_cmd, game_cmd, get_inline_help,
                              get_inline_note, help_cmd, infoinline_cmd,
-                             inline_afk, inline_anime, inline_apkan1,
+                             inline_afk, inline_apkan1,
                              inline_apkmoddy, inline_autobc, inline_bmkg,
                              inline_bola, inline_cancel, inline_card_info,
                              inline_cat, inline_chatai, inline_chord,
@@ -389,7 +389,6 @@ __all__ = [
     "help_cmd",
     "infoinline_cmd",
     "inline_afk",
-    "inline_anime",
     "inline_apkan1",
     "inline_apkmoddy",
     "inline_autobc",
