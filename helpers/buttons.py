@@ -4,7 +4,7 @@ from typing import List, Optional, Tuple
 from uuid import uuid4
 
 from pyrogram.errors import QueryIdInvalid, RPCError
-from pyrogram.helpers import ikb, kb
+from helpers.kb_helper import ikb, kb
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from pyrogram.enums import ButtonStyle
 

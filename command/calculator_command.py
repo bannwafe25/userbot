@@ -1,6 +1,6 @@
 import traceback
 
-from pyrogram.helpers import ikb
+from helpers.kb_helper import ikb
 from pyrogram.types import InlineQueryResultArticle, InputTextMessageContent
 from pyrogram.enums import ButtonStyle
 

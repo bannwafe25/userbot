@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from pyrogram import raw
 from pyrogram.errors import (ChannelInvalid, FloodWait, InputUserDeactivated,
                              PeerIdInvalid, UserIsBlocked, UsernameNotOccupied)
-from pyrogram.helpers import kb
+from helpers.kb_helper import kb
 from pytz import timezone
 
 from clients import bot, session

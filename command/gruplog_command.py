@@ -9,7 +9,7 @@ from pyrogram.errors import (ChannelInvalid, ChannelPrivate,
                              ChatForwardsRestricted, FloodPremiumWait,
                              FloodWait, MediaCaptionTooLong, MessageIdInvalid,
                              MessageTooLong, PeerIdInvalid)
-from pyrogram.helpers import ikb
+from helpers.kb_helper import ikb
 from pyrogram.enums import ButtonStyle
 from pytz import timezone
 

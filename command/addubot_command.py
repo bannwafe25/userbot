@@ -5,7 +5,7 @@ from datetime import datetime
 
 import hydrogram
 from dateutil.relativedelta import relativedelta
-from pyrogram.helpers import ikb
+from helpers.kb_helper import ikb
 from pyrogram.enums import ButtonStyle
 from pyrogram.types import (KeyboardButton, ReplyKeyboardMarkup,
                             ReplyKeyboardRemove)

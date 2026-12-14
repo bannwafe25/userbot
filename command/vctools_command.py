@@ -5,7 +5,7 @@ from uuid import uuid4
 from pyrogram import types
 from pyrogram.errors import UserIsBlocked
 from pyrogram.errors import ChatIdInvalid
-from pyrogram.helpers import ikb
+from helpers.kb_helper import ikb
 from pyrogram.raw import functions
 from pyrogram.raw.functions.phone import DiscardGroupCall
 from pyrogram.raw.types import InputGroupCall

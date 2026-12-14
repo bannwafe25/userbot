@@ -8,7 +8,7 @@ import wget
 from pyrogram import enums, filters, raw
 from pyrogram.errors import (FloodPremiumWait, FloodWait, MediaCaptionTooLong,
                              MessageNotModified)
-from pyrogram.helpers import ikb
+from helpers.kb_helper import ikb
 from pyrogram.raw.types import InputGroupCall
 from pyrogram.types import InlineKeyboardButton as Ikb
 from pyrogram.types import (InlineKeyboardMarkup, InputMediaAnimation,

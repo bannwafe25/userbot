@@ -11,7 +11,7 @@ import requests
 from pyrogram import enums, raw
 from pyrogram.errors import (ChatAdminRequired, UserNotParticipant,
                              VoiceMessagesForbidden)
-from pyrogram.helpers import ikb
+from helpers.kb_helper import ikb
 from pyrogram.raw.functions import Ping
 from pyrogram.raw.functions.channels import GetFullChannel
 from pyrogram.raw.functions.users import GetFullUser
