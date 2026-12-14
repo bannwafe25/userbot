@@ -6,6 +6,7 @@ from uuid import uuid4
 from pyrogram.errors import QueryIdInvalid, RPCError
 from pyrogram.helpers import ikb, kb
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+from pyrogram.enums import ButtonStyle
 
 from clients import session
 from database import dB, state
@@ -57,7 +58,7 @@ def paginate_modules(page_n, module_dict, prefix, is_bot=False):
                             modulo_page - 1 if modulo_page > 0 else max_num_pages - 1,
                         ),
                     ),
-                    EqInlineKeyboardButton("❌", callback_data="buttonclose"),
+                    EqInlineKeyboardButton("❌", callback_data="buttonclose", style=ButtonStyle.DANGER),
                     EqInlineKeyboardButton(
                         "➡️",
                         callback_data="{}_next({})".format(prefix, modulo_page + 1),
@@ -86,7 +87,7 @@ def paginate_modules(page_n, module_dict, prefix, is_bot=False):
                             modulo_page - 1 if modulo_page > 0 else max_num_pages - 1,
                         ),
                     ),
-                    EqInlineKeyboardButton("❌", callback_data="close help"),
+                    EqInlineKeyboardButton("❌", callback_data="close help", style=ButtonStyle.DANGER),
                     EqInlineKeyboardButton(
                         "➡️",
                         callback_data="{}_next({})".format(prefix, modulo_page + 1),
@@ -273,11 +274,11 @@ class ButtonUtils:
 
         action_buttons = [
             [
-                InlineKeyboardButton("Get OTP", callback_data=f"get_otp {count}"),
+                InlineKeyboardButton("Get OTP", callback_data=f"get_otp {count}", style=ButtonStyle.PRIMARY),
             ],
             [
-                InlineKeyboardButton("Hapus User", callback_data=f"del_ubot {user_id}"),
-                InlineKeyboardButton("Hapus Akun", callback_data=f"ub_deak {count}"),
+                InlineKeyboardButton("Hapus User", callback_data=f"del_ubot {user_id}", style=ButtonStyle.DANGER),
+                InlineKeyboardButton("Hapus Akun", callback_data=f"ub_deak {count}", style=ButtonStyle.DANGER),
             ],
         ]
         buttons.extend(action_buttons)
@@ -326,14 +327,14 @@ class ButtonUtils:
         if nav_buttons:
             buttons.append(nav_buttons)
 
-        buttons.append([InlineKeyboardButton("Tutup", callback_data="buttonclose")])
+        buttons.append([InlineKeyboardButton("Tutup", callback_data="buttonclose", style=ButtonStyle.DANGER)])
 
         return InlineKeyboardMarkup(buttons)
 
     @staticmethod
     def deak(user_id, count):
         button = ikb(
-            [[("⬅️", f"prev_ub {int(count)}"), ("Approve", f"deak_akun {int(count)}")]]
+            [[("⬅️", f"prev_ub {int(count)}"), ("Approve", f"deak_akun {int(count)}", ButtonStyle.SUCCESS)]]
         )
         return button
 
@@ -415,8 +416,8 @@ class ButtonUtils:
                     ("⁻1 bulan", f"kurang {bulan} {harga} {plan}"),
                     ("⁺1 bulan", f"tambah {bulan} {harga} {plan}"),
                 ],
-                [("Konfirmasi", f"confirm {bulan} {harga} {plan}")],
-                [("Batal", "buttonclose")],
+                [("Konfirmasi", f"confirm {bulan} {harga} {plan}", ButtonStyle.SUCCESS)],
+                [("Batal", "buttonclose", ButtonStyle.DANGER)],
             ]
         )
         return button
@@ -426,11 +427,11 @@ class ButtonUtils:
         button = ikb(
             [
                 [
-                    ("🧩 Plan Basic", f"planusers basic"),
-                    ("💎 Plan Pro", f"planusers is_pro"),
+                    ("🧩 Plan Basic", f"planusers basic", ButtonStyle.PRIMARY),
+                    ("💎 Plan Pro", f"planusers is_pro", ButtonStyle.PRIMARY),
                 ],
-                [("⚡ Plan Lite", f"planusers lite")],
-                [("Batal", "buttonclose")],
+                [("⚡ Plan Lite", f"planusers lite", ButtonStyle.PRIMARY)],
+                [("Batal", "buttonclose", ButtonStyle.DANGER)],
             ]
         )
         return button
@@ -456,7 +457,7 @@ class ButtonUtils:
                 InlineKeyboardButton(
                     "⬅️", callback_data=f"prev_font {get_id} {current_batch}"
                 ),
-                InlineKeyboardButton("❌", callback_data=f"close inline_font {get_id}"),
+                InlineKeyboardButton("❌", callback_data=f"close inline_font {get_id}", style=ButtonStyle.DANGER),
                 InlineKeyboardButton(
                     "➡️", callback_data=f"next_font {get_id} {current_batch}"
                 ),

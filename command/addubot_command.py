@@ -6,6 +6,7 @@ from datetime import datetime
 import hydrogram
 from dateutil.relativedelta import relativedelta
 from pyrogram.helpers import ikb
+from pyrogram.enums import ButtonStyle
 from pyrogram.types import (KeyboardButton, ReplyKeyboardMarkup,
                             ReplyKeyboardRemove)
 from pytz import timezone
@@ -34,7 +35,7 @@ async def mari_buat_userbot(client, message):
     user_id = message.from_user.id
     if session.get_count() == MAX_BOT:
         buttons = ikb(
-            [[("💬 Hubungi Admins", "calladmins")], [("🔙 Back", "starthome")]]
+            [[("💬 Hubungi Admins", "calladmins", ButtonStyle.PRIMARY)], [("🔙 Back", "starthome")]]
         )
         return await message.reply(
             f"""
@@ -57,8 +58,8 @@ async def mari_buat_userbot(client, message):
     if not get_exp_user and user_id not in AKSES_DEPLOY:
         buttons = ikb(
             [
-                [("📃 Saya Setuju", "go_payment")],
-                [("🔙 Back", "starthome"), ("❌ Tutup", "buttonclose")],
+                [("📃 Saya Setuju", "go_payment", ButtonStyle.SUCCESS)],
+                [("🔙 Back", "starthome"), ("❌ Tutup", "buttonclose", ButtonStyle.DANGER)],
             ]
         )
         text = f"<blockquote expandable>{await Message.policy_message()}</blockquote>"

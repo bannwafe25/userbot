@@ -8,6 +8,7 @@ import hydrogram
 from pyrogram import filters
 from pyrogram.errors import ListenerTimeout
 from pyrogram.helpers import ikb, kb
+from pyrogram.enums import ButtonStyle
 from pyrogram.types import (KeyboardButton, ReplyKeyboardMarkup,
                             ReplyKeyboardRemove)
 from pytz import timezone
@@ -43,7 +44,7 @@ Token berperan sebagai kunci akses untuk memindahkan layanan userbot dari satu a
 
     buttons = ikb(
         [
-            [("🔑 Gunakan Token", "use_token"), ("🔄 Revoke Token", "revoke_token")],
+            [("🔑 Gunakan Token", "use_token", ButtonStyle.SUCCESS), ("🔄 Revoke Token", "revoke_token", ButtonStyle.DANGER)],
             [("🔙 Back", "starthome")],
         ]
     )
@@ -389,7 +390,7 @@ Mohon simpan Token kamu dengan aman.</b></blockquote>"""
             except Exception:
                 logger.error(f"ERROR CLAIM TOKEN: {traceback.format_exc()}")
     elif data == "revoke_token":
-        buttons = ikb([[("🔙 Back", "starthome")], [("❌ Tutup", "buttonclose")]])
+        buttons = ikb([[("🔙 Back", "starthome")], [("❌ Tutup", "buttonclose", ButtonStyle.DANGER)]])
         if user_id not in session.get_list():
             return await query.edit_message_text(
                 "<b>Maaf, kamu bukan pengguna userbot ini dan kamu tidak memiliki token.</b>",

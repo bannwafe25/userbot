@@ -15,6 +15,7 @@ from pyrogram.types import (InlineKeyboardMarkup, InputMediaAnimation,
                             InputMediaAudio, InputMediaDocument,
                             InputMediaPhoto, InputMediaVideo)
 from pyrogram.utils import unpack_inline_message_id
+from pyrogram.enums import ButtonStyle
 from pytgcalls.exceptions import NoActiveGroupCall, NotInCallError
 from pytz import timezone
 
@@ -138,11 +139,11 @@ async def callback_cancel(_, callback_query):
             sub_buttons = ikb(
                 [
                     [
-                        ("🎙 Open Mic", f"vctools openmic {uniq} {chat_id}"),
-                        ("🔇 Mute Mic", f"vctools mutemic {uniq} {chat_id}"),
+                        ("🎙 Open Mic", f"vctools openmic {uniq} {chat_id}", ButtonStyle.SUCCESS),
+                        ("🔇 Mute Mic", f"vctools mutemic {uniq} {chat_id}", ButtonStyle.DANGER),
                     ],
                     [
-                        ("❌ Leave VC", f"vctools leavevc {uniq} {chat_id}"),
+                        ("❌ Leave VC", f"vctools leavevc {uniq} {chat_id}", ButtonStyle.DANGER),
                         ("👥 Listeners", f"vctools listner {uniq} {chat_id}"),
                     ],
                     [("✏️ Set Title", f"vctools vctitle {uniq} {chat_id}")],
@@ -277,11 +278,11 @@ Title: <code>{call_title}</code>
             sub_buttons = ikb(
                 [
                     [
-                        ("🎙 Open Mic", f"vctools openmic {uniq} {chat_id}"),
-                        ("🔇 Mute Mic", f"vctools mutemic {uniq} {chat_id}"),
+                        ("🎙 Open Mic", f"vctools openmic {uniq} {chat_id}", ButtonStyle.SUCCESS),
+                        ("🔇 Mute Mic", f"vctools mutemic {uniq} {chat_id}", ButtonStyle.DANGER),
                     ],
                     [
-                        ("❌ Leave VC", f"vctools leavevc {uniq} {chat_id}"),
+                        ("❌ Leave VC", f"vctools leavevc {uniq} {chat_id}", ButtonStyle.DANGER),
                         ("👥 Listeners", f"vctools listner {uniq} {chat_id}"),
                     ],
                     [("✏️ Set Title", f"vctools vctitle {uniq} {chat_id}")],
@@ -999,7 +1000,7 @@ async def refresh_cat(_, callback_query):
     buttons = ikb(
         [
             [("Refresh cat", f"refresh_cat_{uniq}")],
-            [("Close", f"close inline_cat {uniq}")],
+            [("Close", f"close inline_cat {uniq}", ButtonStyle.DANGER)],
         ]
     )
     r = requests.get("https://api.thecatapi.com/v1/images/search")
@@ -1051,7 +1052,7 @@ async def bola_date(_, callback_query):
             buttons.append(temp_row)
 
         buttons.append(
-            [Ikb(text="Close", callback_data=f"close inline_bola {state_key}")]
+            [Ikb(text="Close", callback_data=f"close inline_bola {state_key}", style=ButtonStyle.DANGER)]
         )
         keyboard = InlineKeyboardMarkup(buttons)
 
@@ -1093,7 +1094,7 @@ async def bola_matches(_, callback_query):
 
             buttons = [
                 [Ikb(text="« Back", callback_data=f"bola_date {state_key}")],
-                [Ikb(text="Close", callback_data=f"close inline_bola {state_key}")],
+                [Ikb(text="Close", callback_data=f"close inline_bola {state_key}", style=ButtonStyle.DANGER)],
             ]
             keyboard = InlineKeyboardMarkup(buttons)
 
@@ -1131,7 +1132,7 @@ async def rest_anime(_, callback_query):
         nav_buttons.append(Ikb("➡️ Next", callback_data=f"restanime_{page + 1}_{uniq}"))
     if nav_buttons:
         buttons.append(nav_buttons)
-    buttons.append([Ikb("❌ Close", callback_data=f"close inline_anime {uniq}")])
+    buttons.append([Ikb("❌ Close", callback_data=f"close inline_anime {uniq}", style=ButtonStyle.DANGER)])
     title = berita[page].get("title", "-")
     thumb = berita[page].get("thumbnail", "-")
     episode = berita[page].get("episode", "-")
@@ -1178,7 +1179,7 @@ async def rest_donghua(_, callback_query):
         )
     if nav_buttons:
         buttons.append(nav_buttons)
-    buttons.append([Ikb("❌ Close", callback_data=f"close inline_donghua {uniq}")])
+    buttons.append([Ikb("❌ Close", callback_data=f"close inline_donghua {uniq}", style=ButtonStyle.DANGER)])
     title = berita[page].get("title")
     episode = berita[page].get("episode")
     url = berita[page].get("url")
@@ -1215,7 +1216,7 @@ async def rest_comic(_, callback_query):
         nav_buttons.append(Ikb("➡️ Next", callback_data=f"restcomic_{page + 1}_{uniq}"))
     if nav_buttons:
         buttons.append(nav_buttons)
-    buttons.append([Ikb("❌ Close", callback_data=f"close inline_comic {uniq}")])
+    buttons.append([Ikb("❌ Close", callback_data=f"close inline_comic {uniq}", style=ButtonStyle.DANGER)])
     title = berita[page].get("title")
     chapter = berita[page].get("chapters", [{}])[0]
     episode = chapter.get("title", "-")
@@ -1250,14 +1251,14 @@ async def news_(_, callback_query):
         return
     buttons = []
     nav_buttons = []
-    buttons.append([Ikb("📮 Link", url=f"{berita[page]['link']}")])
+    buttons.append([Ikb("📮 Link", url=f"{berita[page]['link']}", style=ButtonStyle.PRIMARY)])
     if page > 0:
         nav_buttons.append(Ikb("⬅️ Prev", callback_data=f"news_{page - 1}_{uniq}"))
     if page < total_photos - 1:
         nav_buttons.append(Ikb("➡️ Next", callback_data=f"news_{page + 1}_{uniq}"))
     if nav_buttons:
         buttons.append(nav_buttons)
-    buttons.append([Ikb("❌ Close", callback_data=f"close inline_news {uniq}")])
+    buttons.append([Ikb("❌ Close", callback_data=f"close inline_news {uniq}", style=ButtonStyle.DANGER)])
     title = berita[page]["title"]
     date = berita[page].get("time", "-")
     thumb = berita[page]["image_thumbnail"]
@@ -1463,14 +1464,14 @@ async def cine_plax(_, callback_query):
         else:
             link = movie["link"].replace("https://21cineplex.com/", "", 1)
     if page > 0:
-        buttons.append([Ikb("📮 Link", url=link)])
+        buttons.append([Ikb("📮 Link", url=link, style=ButtonStyle.PRIMARY)])
         buttons.append(
             [
                 Ikb("⬅️ Prev", callback_data=f"cineplax_{page - 1}_{uniq}"),
                 Ikb("➡️ Next", callback_data=f"cineplax_{page + 1}_{uniq}"),
             ]
         )
-    buttons.append([Ikb("❌ Close", callback_data=f"close inline_cineplax {uniq}")])
+    buttons.append([Ikb("❌ Close", callback_data=f"close inline_cineplax {uniq}", style=ButtonStyle.DANGER)])
     reply_markup = InlineKeyboardMarkup(buttons)
 
     caption = f"""
@@ -1708,14 +1709,14 @@ async def an1cb(_, callback_query):
 """
     buttons = []
     nav_buttons = []
-    buttons.append([Ikb("📮 Link", url=link)])
+    buttons.append([Ikb("📮 Link", url=link, style=ButtonStyle.PRIMARY)])
     if page > 0:
         nav_buttons.append(Ikb("⬅️ Prev", callback_data=f"apkinfocb_{page - 1}_{uniq}"))
     if page < total_result - 1:
         nav_buttons.append(Ikb("➡️ Next", callback_data=f"apkinfocb_{page + 1}_{uniq}"))
     if nav_buttons:
         buttons.append(nav_buttons)
-    buttons.append([Ikb("❌ Close", callback_data=f"close inline_apkan1 {uniq}")])
+    buttons.append([Ikb("❌ Close", callback_data=f"close inline_apkan1 {uniq}", style=ButtonStyle.DANGER)])
     reply_markup = InlineKeyboardMarkup(buttons)
     await callback_query.edit_message_media(
         media=InputMediaPhoto(media=thumbnail, caption=msg), reply_markup=reply_markup
@@ -1752,14 +1753,14 @@ async def moddycb(_, callback_query):
 """
     buttons = []
     nav_buttons = []
-    buttons.append([Ikb("📮 Link", url=link)])
+    buttons.append([Ikb("📮 Link", url=link, style=ButtonStyle.PRIMARY)])
     if page > 0:
         nav_buttons.append(Ikb("⬅️ Prev", callback_data=f"moddycb_{page - 1}_{uniq}"))
     if page < total_result - 1:
         nav_buttons.append(Ikb("➡️ Next", callback_data=f"moddycb_{page + 1}_{uniq}"))
     if nav_buttons:
         buttons.append(nav_buttons)
-    buttons.append([Ikb("❌ Close", callback_data=f"close inline_apkmoddy {uniq}")])
+    buttons.append([Ikb("❌ Close", callback_data=f"close inline_apkmoddy {uniq}", style=ButtonStyle.DANGER)])
     reply_markup = InlineKeyboardMarkup(buttons)
     await callback_query.edit_message_media(
         media=InputMediaPhoto(media=thumbnail, caption=msg), reply_markup=reply_markup

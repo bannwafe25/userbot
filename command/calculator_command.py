@@ -2,6 +2,7 @@ import traceback
 
 from pyrogram.helpers import ikb
 from pyrogram.types import InlineQueryResultArticle, InputTextMessageContent
+from pyrogram.enums import ButtonStyle
 
 from clients import bot
 from config import URL_LOGO
@@ -43,7 +44,7 @@ def button_calc():
             [
                 ("%", "calculatorcb_%"),
                 ("AC", "calculatorcb_AC"),
-                ("DEL", "calculatorcb_DEL"),
+                ("DEL", "calculatorcb_DEL", ButtonStyle.DANGER),
                 ("÷", "calculatorcb_/"),
             ],
             [
@@ -67,10 +68,10 @@ def button_calc():
             [
                 ("00", "calculatorcb_00"),
                 ("0", "calculatorcb_0"),
-                ("=", "calculatorcb_="),
+                ("=", "calculatorcb_=", ButtonStyle.SUCCESS),
                 (".", "calculatorcb_."),
             ],
-            [("❌ Close", "close calculator")],
+            [("❌ Close", "close calculator", ButtonStyle.DANGER)],
         ]
     )
 

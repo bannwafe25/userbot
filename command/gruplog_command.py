@@ -10,6 +10,7 @@ from pyrogram.errors import (ChannelInvalid, ChannelPrivate,
                              FloodWait, MediaCaptionTooLong, MessageIdInvalid,
                              MessageTooLong, PeerIdInvalid)
 from pyrogram.helpers import ikb
+from pyrogram.enums import ButtonStyle
 from pytz import timezone
 
 from clients import bot
@@ -303,7 +304,7 @@ async def LOGS_GROUP(client, message):
     await dB.set_var(from_user.id, "BEFORE", txt)
     if message.chat.type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
         sent = None
-        button = ikb([[("Link Message", f"{message_link}", "url")]])
+        button = ikb([[("Link Message", f"{message_link}", "url", ButtonStyle.PRIMARY)]])
         text = f"""
 📨 <b><u>Group Notifications</u></b>
 
@@ -453,7 +454,7 @@ async def send_to_pm(
     file_path,
     send_function,
 ):
-    button = ikb([[("Link Message", f"{message_link}", "url")]])
+    button = ikb([[("Link Message", f"{message_link}", "url", ButtonStyle.PRIMARY)]])
     try:
         await asyncio.sleep(0.5)
         if media_type == "text":
@@ -661,7 +662,7 @@ async def EDITED(client, message):
 • <b>After:</b> <blockquote>{txt}</blockquote>
 
 • <b>Date:</b> <b>{tanggal}</b>"""
-    button = ikb([[("Link Message", f"{message_link}", "url")]])
+    button = ikb([[("Link Message", f"{message_link}", "url", ButtonStyle.PRIMARY)]])
     try:
         return await bot.send_message(
             int(log),
@@ -732,7 +733,7 @@ async def DELETED_MESSAGES(client, messages):
 • <b>Message:</b> <blockquote>{message_text}</blockquote>
 
 • <b>Message Date:</b> <b>{message_date}</b>"""
-        button = ikb([[("Link Message", f"{message_link}", "url")]])
+        button = ikb([[("Link Message", f"{message_link}", "url", ButtonStyle.PRIMARY)]])
         try:
             return await bot.send_message(
                 int(log),
@@ -839,7 +840,7 @@ async def _(client, update, users, chats):
                             message_link = f"tg://openmessage?user_id={user_id}&message_id={msg_id}"
                         else:
                             message_link = f"https://t.me/c/{str(chat_id).replace('-100', '')}/{msg_id}"
-                        buttons = ikb([[("🔗 Link Message", f"{message_link}", "url")]])
+                        buttons = ikb([[("🔗 Link Message", f"{message_link}", "url", ButtonStyle.PRIMARY)]])
                         text = f"""
 #<b><u>Reaction Notifications</u></b>
 
@@ -919,7 +920,7 @@ async def _(client, update, users, chats):
                             f"tg://openmessage?user_id={from_user_id}&message_id=0"
                         )
 
-                        buttons = ikb([[("🔗 Link User", f"{message_link}", "url")]])
+                        buttons = ikb([[("🔗 Link User", f"{message_link}", "url", ButtonStyle.PRIMARY)]])
                         text = f"""
 #<b><u>Restrict Notifications</u></b>
 

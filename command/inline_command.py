@@ -15,6 +15,7 @@ from pyrogram.helpers import ikb
 from pyrogram.raw.functions import Ping
 from pyrogram.raw.functions.channels import GetFullChannel
 from pyrogram.raw.functions.users import GetFullUser
+from pyrogram.enums import ButtonStyle
 from pyrogram.types import (Chat, InlineKeyboardButton, InlineKeyboardMarkup,
                             InlineQueryResultAnimation,
                             InlineQueryResultArticle,
@@ -580,7 +581,7 @@ async def inline_card_info(results, inline):
             buttons.append(
                 InlineKeyboardButton(
                     text="Close", callback_data=f"close inline_card_info {uniq} {_id}"
-                )
+                , style=ButtonStyle.DANGER)
             )
             keyboard = InlineKeyboardMarkup(
                 [buttons[i : i + 2] for i in range(0, len(buttons), 2)]
@@ -783,10 +784,10 @@ async def inline_info(results, inline):
                             "User Link",
                             f"https://t.me/{username}" if username else from_user_id,
                             "url" if username else "user_id",
-                        ),
+                         ButtonStyle.PRIMARY),
                         ("User Bio", f"getbio_{from_user.id}"),
                     ],
-                    [("Close", f"close inline_info {uniq} {_id}")],
+                    [("Close", f"close inline_info {uniq} {_id}", ButtonStyle.DANGER)],
                 ]
             )
         elif isinstance(from_user, Chat):
@@ -805,10 +806,10 @@ async def inline_info(results, inline):
                                 else f"https://t.me/c/{full_user.id}"
                             ),
                             "url",
-                        ),
+                         ButtonStyle.PRIMARY),
                         ("Chat Bio", f"getbio_{from_user.id}"),
                     ],
-                    [("Close", f"close inline_info {uniq} {_id}")],
+                    [("Close", f"close inline_info {uniq} {_id}", ButtonStyle.DANGER)],
                 ]
             )
 
@@ -876,7 +877,7 @@ async def inline_chatai(results, inline):
                 ("ChatGpt Normal", f"chatgpt_normal_{uniq}"),
                 ("ChatGpt Audio", f"chatgpt_audio_{uniq}"),
             ],
-            [("Close", f"close inline_chatai {uniq}")],
+            [("Close", f"close inline_chatai {uniq}", ButtonStyle.DANGER)],
         ]
     )
     results.append(
@@ -992,7 +993,7 @@ async def inline_anime(results, inline):
         buttons = ikb(
             [
                 [("➡️ Next", f"restanime_1_{uniq}")],
-                [("❌ Close", f"close inline_anime {uniq}")],
+                [("❌ Close", f"close inline_anime {uniq}", ButtonStyle.DANGER)],
             ]
         )
         title = data[0].get("title", "-")
@@ -1025,7 +1026,7 @@ async def inline_news(results, inline):
     try:
         buttons = ikb(
             [
-                [("📮 Link", f"{data[0]['link']}", "url")],
+                [("📮 Link", f"{data[0]['link']}", "url", ButtonStyle.PRIMARY)],
                 [("➡️ Next", f"news_1_{uniq}")],
             ]
         )
@@ -1114,7 +1115,7 @@ async def inline_apkan1(results, inline):
 **Type:** {type}
 """
         buttons = ikb(
-            [[("📮 Link", f"{link}", "url")], [("➡️ Next", f"an1cb_1_{uniq}")]]
+            [[("📮 Link", f"{link}", "url", ButtonStyle.PRIMARY)], [("➡️ Next", f"an1cb_1_{uniq}")]]
         )
         results.append(
             InlineQueryResultPhoto(
@@ -1146,7 +1147,7 @@ async def inline_apkmoddy(results, inline):
 **Genre:** {genre}
 """
         buttons = ikb(
-            [[("📮 Link", f"{link}", "url")], [("➡️ Next", f"moddycb_1_{uniq}")]]
+            [[("📮 Link", f"{link}", "url", ButtonStyle.PRIMARY)], [("➡️ Next", f"moddycb_1_{uniq}")]]
         )
         results.append(
             InlineQueryResultPhoto(
@@ -1188,7 +1189,7 @@ async def inline_bola(resultss, inline_query):
                 InlineKeyboardButton(text="« Back", callback_data=f"bola_date {uniq}"),
                 InlineKeyboardButton(
                     text="Close", callback_data=f"close inline_bola {uniq}"
-                ),
+                , style=ButtonStyle.DANGER),
             ]
             buttons.append(last_row)
             keyboard = InlineKeyboardMarkup(buttons)
@@ -1210,7 +1211,7 @@ async def inline_cat(result, inline_query):
     buttons = ikb(
         [
             [("Refresh cat", f"refresh_cat_{uniq}")],
-            [("Close", f"close inline_cat {uniq}")],
+            [("Close", f"close inline_cat {uniq}", ButtonStyle.DANGER)],
         ]
     )
     r = requests.get("https://api.thecatapi.com/v1/images/search")
@@ -1561,7 +1562,7 @@ async def alive_inline(result, inline_query):
     <b>expires:</b> <code>{exp}</code>
 """
         msge = f"<blockquote>{txt}</blockquote>"
-        button = ikb([[("Close", f"close alive {uniq}")]])
+        button = ikb([[("Close", f"close alive {uniq}", ButtonStyle.DANGER)]])
         media = await dB.get_var(self, "ALIVE_PIC")
         if media:
             file_id = str(media["file_id"])
@@ -1631,7 +1632,7 @@ async def get_inline_note(result, inline_query):
     noteval = await dB.get_var(gw, note, "notes")
     if not noteval:
         return
-    btn_close = ikb([[("Close", f"close get_note {uniq} {note}")]])
+    btn_close = ikb([[("Close", f"close get_note {uniq} {note}", ButtonStyle.DANGER)]])
     state.set("close_notes", "get_note", btn_close)
     try:
         tks = noteval["result"].get("text")
@@ -1937,7 +1938,7 @@ async def inline_streaming(results, inline):
                 ("⏹️", f"streaming_ctrl {chat_id} {client.me.id} {get_id} stop"),
                 ("▶️", f"streaming_ctrl {chat_id} {client.me.id} {get_id} resume"),
             ],
-            [("Close", f"close inline_streaming {chat_id} {get_id}")],
+            [("Close", f"close inline_streaming {chat_id} {get_id}", ButtonStyle.DANGER)],
         ]
     )
     logger.info(f"Uploaded thumb: {uploaded_url}")
@@ -2010,8 +2011,8 @@ async def pmpermit_inline(result, inline_query):
                 link = (await userbot.create_chat_invite_link(fsub)).invite_link
                 def_button = ikb(
                     [
-                        [("Join Here", link, "url")],
-                        [("Block & Report", f"pm_tools block {client} {him} {uniq}")],
+                        [("Join Here", link, "url", ButtonStyle.PRIMARY)],
+                        [("Block & Report", f"pm_tools block {client} {him} {uniq}", ButtonStyle.DANGER)],
                         [
                             (
                                 f"Warn {Flood} of {pm_warns} !!",
@@ -2024,13 +2025,13 @@ async def pmpermit_inline(result, inline_query):
                 def_button = ikb(
                     [
                         [
-                            ("Approve", f"pm_tools approve {client} {him} {uniq}"),
+                            ("Approve", f"pm_tools approve {client} {him} {uniq}", ButtonStyle.SUCCESS),
                             (
                                 "Disapprove",
                                 f"pm_tools disapprove {client} {him} {uniq}",
-                            ),
+                             ButtonStyle.DANGER),
                         ],
-                        [("Block & Report", f"pm_tools block {client} {him} {uniq}")],
+                        [("Block & Report", f"pm_tools block {client} {him} {uniq}", ButtonStyle.DANGER)],
                         [
                             (
                                 f"Warn {Flood} of {pm_warns} !!",
@@ -2043,10 +2044,10 @@ async def pmpermit_inline(result, inline_query):
             def_button = ikb(
                 [
                     [
-                        ("Approve", f"pm_tools approve {client} {him} {uniq}"),
-                        ("Disapprove", f"pm_tools disapprove {client} {him} {uniq}"),
+                        ("Approve", f"pm_tools approve {client} {him} {uniq}", ButtonStyle.SUCCESS),
+                        ("Disapprove", f"pm_tools disapprove {client} {him} {uniq}", ButtonStyle.DANGER),
                     ],
-                    [("Block & Report", f"pm_tools block {client} {him} {uniq}")],
+                    [("Block & Report", f"pm_tools block {client} {him} {uniq}", ButtonStyle.DANGER)],
                     [
                         (
                             f"Warn {Flood} of {pm_warns} !!",

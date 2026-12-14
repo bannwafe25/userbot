@@ -19,6 +19,7 @@ import pyrogram.helpers
 import pyrogram.raw
 import pyrogram.types
 import pyrogram.utils
+from pyrogram.enums import ButtonStyle
 from meval import meval
 from pytz import timezone
 
@@ -259,7 +260,7 @@ async def cb_evaluasi_bot(client, message):
     reply_text = await message.reply_text(
         "...",
         quote=True,
-        reply_markup=pyrogram.helpers.ikb([[("Cancel", "Canceleval")]]),
+        reply_markup=pyrogram.helpers.ikb([[("Cancel", "Canceleval", ButtonStyle.DANGER)]]),
     )
 
     async def eval_func() -> None:
@@ -328,7 +329,7 @@ async def cb_evaluasi_bot(client, message):
             await reply_text.edit_text(
                 f"<b>Elapsed:</b> {converted_time}",
                 reply_markup=pyrogram.helpers.ikb(
-                    [[("Output", f"{paste_url}", "url")]]
+                    [[("Output", f"{paste_url}", "url", ButtonStyle.PRIMARY)]]
                 ),
                 disable_web_page_preview=True,
             )

@@ -4,6 +4,7 @@ import pytz
 from dateutil.relativedelta import relativedelta
 from pyrogram.helpers import ikb
 from pyrogram.types import ReplyKeyboardRemove
+from pyrogram.enums import ButtonStyle
 
 from config import IS_JASA_PRIVATE, OWNER_ID
 from database import dB
@@ -34,9 +35,9 @@ def bank_payment_buttons():
                     "✅ Kirim Bukti Transfer",
                     f"tg://openmessage?user_id={OWNER_ID}",
                     "url",
-                )
+                 ButtonStyle.SUCCESS)
             ],
-            [("❌ Cancel", "batal_payment")],
+            [("❌ Cancel", "batal_payment", ButtonStyle.DANGER)],
         ]
     )
 
@@ -51,7 +52,7 @@ async def user_aggre(client, callback_query):
         await del_.delete()
         await callback_query.message.delete()
         reply_markup = ikb(
-            [[("OWNER", f"tg://openmessage?user_id={OWNER_ID}", "url")]]
+            [[("OWNER", f"tg://openmessage?user_id={OWNER_ID}", "url", ButtonStyle.PRIMARY)]]
         )
         return await client.send_message(
             user_id, "<b>Please contact OWNER below</b>", reply_markup=reply_markup
@@ -187,7 +188,7 @@ async def confirm_pay(client, callback_query):
         return await client.send_message(
             user_id,
             "**__📑 You still have a pending transaction.__**",
-            reply_markup=ikb([[("❌ Cancel", "batal_payment")]]),
+            reply_markup=ikb([[("❌ Cancel", "batal_payment", ButtonStyle.DANGER)]]),
         )
 
     item_name = f"Sewa Userbot {PLAN} {month} Months"
