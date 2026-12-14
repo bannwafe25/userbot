@@ -544,7 +544,7 @@ async def _yandere_fetch(tag=""):
 
 async def _yandere_input_photo(bot, tag=""):
     """Upload gambar yande.re ke LOG_SELLER via bot, return (InputPhoto, caption)."""
-    from pyrogram.raw.types import InputPhoto
+    from pyrogram import utils
 
     data = await _yandere_fetch(tag)
     if not data:
@@ -552,15 +552,8 @@ async def _yandere_input_photo(bot, tag=""):
     path, caption = data
     stash = await bot.send_photo(LOG_SELLER, path)
     os.remove(path)
-    photo = stash.raw.media.photo
-    return (
-        InputPhoto(
-            id=photo.id,
-            access_hash=photo.access_hash,
-            file_reference=photo.file_reference,
-        ),
-        caption,
-    )
+    input_photo = utils.get_input_media_from_file_id(stash.photo.file_id).id
+    return (input_photo, caption)
 
 
 async def inline_anime(bot, inline_query):
@@ -585,10 +578,11 @@ async def inline_anime(bot, inline_query):
             ]
         )
         markup = await buttons.write(bot)
-        message_text, entities = await bot.parser.parse(caption)
+        parsed = await bot.parser.parse(caption)
+        message_text, entities = parsed["message"], parsed["entities"]
         await bot.invoke(
             SetInlineBotResults(
-                query_id=inline_query.id,
+                query_id=int(inline_query.id),
                 results=[
                     InputBotInlineResultPhoto(
                         id=str(uuid4()),
