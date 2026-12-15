@@ -991,38 +991,6 @@ async def next_font(_, callback_query):
         return await callback_query.answer(f"❌ Error: {error}", True)
 
 
-async def refresh_anime(_, callback_query):
-    if not callback_query.from_user:
-        return await callback_query.answer("ANAK ANJING!!", True)
-    if callback_query.from_user.id not in session.get_list():
-        return await callback_query.answer("GW BUNTUNGIN TANGAN LO YA MEMEK", True)
-    await callback_query.answer("Please wait a minute", True)
-    try:
-        from command.inline_command import _yandere_fetch
-        data = await _yandere_fetch()
-        if not data:
-            await callback_query.edit_message_text("Failed to refresh anime picture 🥀")
-            return
-        path, caption = data
-        # Edit inline message tak bisa upload file baru — wajib file_id
-        bot = callback_query._client
-        stash = await bot.send_photo(LOG_SELLER, path)
-        os.remove(path)
-        buttons = ikb(
-            [
-                [("Refresh anime", f"refresh_anime_{uuid4().hex[:8]}")],
-                [("Close", f"close inline_anime none", ButtonStyle.DANGER)],
-            ]
-        )
-        await callback_query.edit_message_media(
-            media=InputMediaPhoto(media=stash.photo.file_id, caption=caption),
-            reply_markup=buttons,
-        )
-    except Exception as error:
-        logger.error(f"refresh_anime: {traceback.format_exc()}")
-        await callback_query.answer(f"❌ Error: {error}", True)
-
-
 async def refresh_cat(_, callback_query):
     if not callback_query.from_user:
         return await callback_query.answer("ANAK ANJING!!", True)
