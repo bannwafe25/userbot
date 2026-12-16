@@ -13,9 +13,9 @@ from helpers import ButtonUtils, Emoji, Message
 transactions = {}
 waktu_jkt = pytz.timezone("Asia/Jakarta")
 
-BANK_NAME = "SeaBank"
-BANK_ACCOUNT = "901291135300"
-BANK_ACCOUNT_NAME = "Saiful Anwar"
+BANK_NAME = "DANA"
+BANK_ACCOUNT = "085191976601"
+BANK_ACCOUNT_NAME = "Sulpatri"
 
 
 async def add_transaction(user_id, month, plan):
