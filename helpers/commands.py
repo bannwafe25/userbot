@@ -5,7 +5,7 @@ from pyrogram.errors import FloodPremiumWait, FloodWait
 from pyrogram.types import InlineQueryResultArticle, InputTextMessageContent
 
 from clients import bot, navy, session
-from config import (BOT_ID, FAKE_DEVS, IS_JASA_PRIVATE, LOG_SELLER,
+from config import (BOT_ID, DEVS, FAKE_DEVS, IS_JASA_PRIVATE, LOG_SELLER,
                     OWNER_ID, SUDO_OWNERS)
 from database import dB
 from logs import logger
@@ -107,7 +107,7 @@ class CMD:
                     if message.from_user
                     else message.sender_chat.id
                 )
-                if user in RASTA:
+                if user in DEVS:
                     return await func(client, message)
                 if expired_date is None:
                     return await message.reply(
@@ -247,7 +247,7 @@ class CMD:
     def NLX(func):
         async def function(client, message):
             user = message.from_user if message.from_user else message.sender_chat
-            if user.id not in RASTA:
+            if user.id not in DEVS:
                 return
             return await func(client, message)
 
