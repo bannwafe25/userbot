@@ -233,11 +233,27 @@ class ButtonUtils:
         """Generate start menu keyboard."""
         if not session.get_session(user_id):
             common_buttons = [
-                ["✨ Mulai Buat Userbot"],
-                ["❓ Status Akun"],
-                [("⚡ Plan Lite"), ("🧩 Plan Basic"), ("💎 Plan Pro")],
-                ["💬 Hubungi Admins"],
-                ["🔑 Token"],
+                [
+                    {"text": "✨ Mulai Buat Userbot", "style": ButtonStyle.SUCCESS,
+                     "icon_custom_emoji_id": 5341715473882955310},  # ✨
+                ],
+                [
+                    {"text": "❓ Status Akun", "style": ButtonStyle.PRIMARY,
+                     "icon_custom_emoji_id": 5447644880824181073},  # ⚠️
+                ],
+                [
+                    {"text": "⚡ Plan Lite", "style": ButtonStyle.PRIMARY, "icon_custom_emoji_id": 5341715473882955310},
+                    {"text": "🧩 Plan Basic", "style": ButtonStyle.PRIMARY, "icon_custom_emoji_id": 5341715473882955310},
+                    {"text": "💎 Plan Pro", "style": ButtonStyle.PRIMARY, "icon_custom_emoji_id": 5341715473882955310},
+                ],
+                [
+                    {"text": "💬 Hubungi Admins", "style": ButtonStyle.DANGER,
+                     "icon_custom_emoji_id": 5443038326535759644},
+                ],
+                [
+                    {"text": "🔑 Token", "style": ButtonStyle.SUCCESS,
+                     "icon_custom_emoji_id": 5271604874419647061},  # 🔗
+                ],
             ]
         else:
             # Custom emoji icon di tombol reply keyboard (sepgram KeyboardButton)
