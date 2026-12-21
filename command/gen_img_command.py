@@ -119,11 +119,13 @@ async def brat_cmd(client, message):
     file_path = None
 
     try:
-        # ferdev: brat (PNG) / bratvid (MP4). Siputzx & maelyn sudah mati.
-        endpoint = "bratvid" if is_video else "brat"
+        # siputzx hidup lagi (21 Des 2026), tanpa API key. /image = PNG 700x700,
+        # /gif = GIF beranimasi. /mp4 masih bug (balik WebP statis) -> pakai /gif.
+        endpoint = "gif" if is_video else "image"
         resp = await Tools.fetch.get(
-            f"https://api.ferdev.me/maker/{endpoint}",
-            params={"text": prompt, "apikey": FERDEV_APIKEY},
+            f"https://brat.siputzx.my.id/{endpoint}",
+            params={"text": prompt},
+            timeout=90,
         )
         if resp.status_code != 200:
             raise Exception(f"API brat HTTP {resp.status_code}")
