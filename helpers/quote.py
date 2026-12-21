@@ -5,6 +5,7 @@ import aiofiles
 import aiohttp
 
 from config import BOT_NAME
+from logs import logger
 
 from .tools import Tools
 
@@ -302,11 +303,57 @@ class Quotly:
             return None
 
     @staticmethod
+    async def avatar_dict(client, uid) -> dict | None:
+        """Ambil foto profil user -> upload imgbb -> `{"url": ...}`.
+
+        Rawan: hasil `get_chat_photos` beda tiap versi kurigram. Pyrogram lama
+        memberi `ChatPhoto` yang TIDAK punya `.file_id` (hanya `big_file_id`),
+        jadi `download_media(photo)` melempar AttributeError yang tertelan
+        `except` dan avatar selalu kosong tanpa jejak. Di sini file id diambil
+        sebagai string lebih dulu — didukung semua versi.
+        """
+        try:
+            photo = None
+            async for item in client.get_chat_photos(uid, limit=1):
+                photo = item
+                break
+            if photo is None:
+                logger.info(f"avatar: no profile photo uid={uid}")
+                return None
+
+            file_id = (
+                getattr(photo, "big_file_id", None)
+                or getattr(photo, "file_id", None)
+                or getattr(photo, "small_file_id", None)
+            )
+            if not file_id:
+                logger.warning(
+                    f"avatar: photo without file_id uid={uid} type={type(photo).__name__}"
+                )
+                return None
+
+            raw = await client.download_media(file_id, in_memory=True)
+            if not raw:
+                logger.warning(f"avatar: download_media None uid={uid}")
+                return None
+            data = raw.getvalue() if hasattr(raw, "getvalue") else bytes(raw)
+            if not data:
+                logger.warning(f"avatar: empty bytes uid={uid}")
+                return None
+
+            url = await Quotly.upload_avatar(data)
+            logger.info(f"avatar: uid={uid} bytes={len(data)} url={url}")
+            return {"url": url} if url else None
+        except Exception as e:
+            logger.warning(f"avatar: failed uid={uid} {type(e).__name__}: {e}")
+            return None
+
+    @staticmethod
     async def attach_avatars(client, payload) -> None:
         """Isi `from.photo.url` tiap pesan dengan avatar user yang di-host.
 
         Payload userbot sebelumnya cuma set `avatar: True` tanpa `photo`,
-        jadi yuri.ly merender avatar inisial huruf. Fungsi ini ambil foto
+        jadi quote.yuri.ly merender avatar inisial huruf. Fungsi ini ambil foto
         profil tiap pengirim dari Telegram, upload ke imgbb, lalu tempel
         URL-nya. Gagal ambil/upload = biarkan kosong (avatar inisial).
         """
@@ -317,18 +364,8 @@ class Quotly:
             if not uid:
                 continue
             if uid not in cache:
-                url = None
-                try:
-                    # kurigram tidak punya download_profile_photo; ambil
-                    # foto profil terbaru lewat get_chat_photos lalu unduh.
-                    async for photo in client.get_chat_photos(uid, limit=1):
-                        raw = await client.download_media(photo, in_memory=True)
-                        if raw:
-                            url = await Quotly.upload_avatar(raw.getvalue())
-                        break
-                except Exception:
-                    url = None
-                cache[uid] = url
+                photo = await Quotly.avatar_dict(client, uid)
+                cache[uid] = photo["url"] if photo else None
             if cache[uid]:
                 sender["photo"] = {"url": cache[uid]}
 
