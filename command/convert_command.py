@@ -773,6 +773,7 @@ async def qoutly_cmd(client, message):
                 "text": await Quotly.t_or_c(reply_msg),
             }
             payload["messages"].append(messages_json)
+        await Quotly.attach_avatars(client, payload)
         hasil = await Quotly.quotly(payload)
         bio_sticker = BytesIO(hasil)
         bio_sticker.name = "biosticker.webp"

@@ -279,6 +279,59 @@ class Quotly:
             emoji_status = ""
         return emoji_status
 
+    @staticmethod
+    async def upload_avatar(raw: bytes) -> str | None:
+        """Upload avatar ke imgbb, balikin direct image URL.
+
+        quote.yuri.ly tidak merender avatar dari data-URL base64 — hanya
+        `photo.url` http(s) yang benar-benar di-fetch. Jadi avatar harus
+        di-host dulu. Return None kalau gagal (quote tetap jadi).
+        """
+        try:
+            files = {"source": ("avatar.jpg", raw, "image/jpeg")}
+            data = {"type": "file", "action": "upload"}
+            headers = {
+                "origin": "https://imgbb.com",
+                "referer": "https://imgbb.com/upload",
+            }
+            r = await Tools.fetch.post(
+                "https://imgbb.com/json", files=files, data=data, headers=headers
+            )
+            return (r.json().get("image") or {}).get("url") or None
+        except Exception:
+            return None
+
+    @staticmethod
+    async def attach_avatars(client, payload) -> None:
+        """Isi `from.photo.url` tiap pesan dengan avatar user yang di-host.
+
+        Payload userbot sebelumnya cuma set `avatar: True` tanpa `photo`,
+        jadi yuri.ly merender avatar inisial huruf. Fungsi ini ambil foto
+        profil tiap pengirim dari Telegram, upload ke imgbb, lalu tempel
+        URL-nya. Gagal ambil/upload = biarkan kosong (avatar inisial).
+        """
+        cache: dict[int, str | None] = {}
+        for msg in payload.get("messages", []):
+            sender = msg.get("from") or {}
+            uid = sender.get("id")
+            if not uid:
+                continue
+            if uid not in cache:
+                url = None
+                try:
+                    # kurigram tidak punya download_profile_photo; ambil
+                    # foto profil terbaru lewat get_chat_photos lalu unduh.
+                    async for photo in client.get_chat_photos(uid, limit=1):
+                        raw = await client.download_media(photo, in_memory=True)
+                        if raw:
+                            url = await Quotly.upload_avatar(raw.getvalue())
+                        break
+                except Exception:
+                    url = None
+                cache[uid] = url
+            if cache[uid]:
+                sender["photo"] = {"url": cache[uid]}
+
     async def quotly(payload):
         r = await Tools.fetch.post(
             "https://quote.yuri.ly/generate.png", json=payload
