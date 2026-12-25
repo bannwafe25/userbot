@@ -14,7 +14,7 @@ from logs import logger
 
 # ferdev dipakai untuk brat: satu-satunya sumber yang masih hidup
 # (siputzx 530, maelyn 401).
-FERDEV_APIKEY = os.environ.get("FERDEV_API_KEY", "fdv_fnDur2gG2m4dq2uBPzf-nw")
+FERDEV_APIKEY = os.environ["FERDEV_API_KEY"]
 
 
 

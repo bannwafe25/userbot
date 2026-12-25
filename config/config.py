@@ -37,24 +37,22 @@ WAJIB_JOIN = list(
     ).split() 
 )
 USENAME_OWNER = os.environ.get("USENAME_OWNER", "zpcodex")
-API_ID = int(os.environ.get("API_ID", 34767253))
+API_ID = int(os.environ["API_ID"])
 MAX_BOT = int(os.environ.get("MAX_BOT", 150))
 
-API_HASH = os.environ.get("API_HASH", "b1d93fe28f09c9e171494c8ab85e9364")
+API_HASH = os.environ["API_HASH"]
 
-BOT_TOKEN = os.environ.get(
-    "BOT_TOKEN", "9297424441:AAGqR671VakMDlILbew2Wq8wKo1Kh7CAL5Q"
-)
+BOT_TOKEN = os.environ["BOT_TOKEN"]
 
 BOT_ID = int(BOT_TOKEN.split(":")[0])
 
-API_GEMINI = os.environ.get("API_GEMINI", "AIzaSyAMSxIG6-WV_mOGm6BL9TtFpW7GOMVmz3g")
+API_GEMINI = os.environ["API_GEMINI"]
 
-API_MAELYN = os.environ.get("API_MAELYN", "sk_ms_2e9541fd10b7f6f7a7e6c5ac24aa4d407c4ea02fa1a58854")
+API_MAELYN = os.environ["API_MAELYN"]
 
-API_BOTCAHX = os.environ.get("API_BOTCAHX", "awas_ada_maling")
+API_BOTCAHX = os.environ["API_BOTCAHX"]
 
-BOT_NAME = os.environ.get("BOT_NAME", "Ghost Store ubot")
+BOT_NAME = os.environ.get("BOT_NAME", "@zpuserappbot")
 
 DB_NAME = os.environ.get("DB_NAME", "Ghost Store ubot")
 
@@ -89,18 +87,12 @@ LOG_SELLER = int(os.environ.get("LOG_SELLER", -1004455876342))
 
 LOG_BACKUP = int(os.environ.get("LOG_BACKUP", -1004455876342))
 
-SPOTIFY_CLIENT_ID = os.environ.get(
-    "SPOTIFY_CLIENT_ID", "e09ff7a19b204b62b6048a73bd605fe6"
-)
-SPOTIFY_CLIENT_SECRET = os.environ.get(
-    "SPOTIFY_CLIENT_SECRET", "ab5f18169cf640e497f44f77abf5d7e0"
-)
+SPOTIFY_CLIENT_ID = os.environ["SPOTIFY_CLIENT_ID"]
+SPOTIFY_CLIENT_SECRET = os.environ["SPOTIFY_CLIENT_SECRET"]
 FAKE_DEVS = list(map(int, os.environ.get("FAKE_DEVS", "5335053260").split()))
-SAWERIA_EMAIL = os.environ.get("SAWERIA_EMAIL", "awabsauqi12@gmail.com")
-SAWERIA_USERID = os.environ.get(
-    "SAWERIA_USERID", "aa57af08-62d1-4bbd-b082-96880455af76"
-)
-SAWERIA_USERNAME = os.environ.get("SAWERIA_USERNAME", "berbagiuangkopi")
+SAWERIA_EMAIL = os.environ["SAWERIA_EMAIL"]
+SAWERIA_USERID = os.environ["SAWERIA_USERID"]
+SAWERIA_USERNAME = os.environ["SAWERIA_USERNAME"]
 KYNAN = list(
     map(
         int,
