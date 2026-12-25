@@ -116,7 +116,6 @@ from .streaming_command import (channelplay_cmd, end_cmd, group_call_ends,
 from .sudoers_command import addsudo_cmd, delsudo_cmd, sudolist_cmd
 from .surah_command import listsurah_cmd, quran_cmd
 from .token_command import token_cmd, tools_token
-from .toxic_command import alfabet_cmd, toxic_cmd
 from .update_command import (backup, cb_evaluasi_bot, cb_evalusi, cb_gitpull2,
                              cb_shell, copymsg_bot, dne_plugins, plugins_cmd,
                              restore, send_large_output, send_ubot_1,
@@ -495,8 +494,6 @@ __all__ = [
     "quran_cmd",
     "token_cmd",
     "tools_token",
-    "alfabet_cmd",
-    "toxic_cmd",
     "backup",
     "cb_evaluasi_bot",
     "cb_evalusi",
